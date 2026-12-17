@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>❄桃井咖啡 | 阿雨技术中心•maimai技术部</title>
+<link rel="shortcut icon" href="/image/图标.ico" type="image/x-icon">
+
+<style id="lxns-theme-dark">
+:root{
+  --bg:#141517; --card:#1f2124; --card-2:#25262b; --border:#2f3136; --border-2:#3a3d44;
+  --text:#e6e8eb; --muted:#909296; --primary:#4dabf7; --primary-weak:rgba(77,171,247,.14);
+  --radius:14px; --radius-sm:9px;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 20px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC",
+    "Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",Helvetica,Arial,sans-serif,
+    "Apple Color Emoji","Segoe UI Emoji";
+  -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+  font-size:14px; line-height:1.6;
+  background-image:radial-gradient(900px 420px at 80% -12%, rgba(77,171,247,.10), transparent 70%),
+                   radial-gradient(700px 380px at 0% 100%, rgba(160,120,255,.08), transparent 70%);
+  background-attachment:fixed;
+}
+img{max-width:100%}
+
+/* ---------- 顶栏 ---------- */
+.moe-header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(20,21,23,.86);
+  backdrop-filter:saturate(180%) blur(10px);
+  border-bottom:1px solid var(--border);
+}
+.header-container{
+  max-width:1080px; margin:0 auto; padding:10px 20px;
+  display:flex; align-items:center; gap:18px;
+}
+.logo{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--text)}
+.logo img{width:46px; height:46px; border-radius:10px; background:var(--card-2)}
+.logo span,.logo strong{font-weight:700; font-size:17px; letter-spacing:.2px}
+.main-nav{display:flex; gap:6px; margin-left:auto; flex-wrap:wrap}
+.main-nav a{
+  padding:6px 12px; border-radius:999px; color:var(--muted); text-decoration:none;
+  font-size:13px; transition:background .15s,color .15s;
+}
+.main-nav a:hover{background:var(--card-2); color:var(--text)}
+.main-nav a.is-active{background:var(--primary-weak); color:var(--primary); font-weight:600}
+
+/* ---------- 主体 ---------- */
+.main-container{max-width:1080px; margin:0 auto; padding:26px 20px 40px}
+.main-content{display:flex; flex-direction:column; gap:18px}
+.content-header{text-align:left}
+.content-header marquee{text-align:left}
+.content-header h1{font-size:22px; font-weight:700; margin:0 0 4px; letter-spacing:.3px; text-align:left}
+.content-header p{margin:0; color:var(--muted); font-size:13px}
+.content-body{display:flex; flex-direction:column; gap:18px}
+.content-body hr{border:none; border-top:1px solid var(--border); margin:2px 0}
+
+/* ---------- 卡片 ---------- */
+.section{
+  background:var(--card); border:1px solid var(--border); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:20px 22px;
+}
+.section > h2, .section > h3{
+  font-size:16px; font-weight:700; margin:0 0 14px; letter-spacing:.3px;
+  display:flex; align-items:center; gap:8px; color:var(--text);
+}
+.section > h2:before{content:""; width:4px; height:16px; border-radius:2px; background:var(--primary)}
+.section p{margin:0 0 10px; color:var(--muted); font-size:13px}
+.section p:last-child{margin-bottom:0}
+
+/* ---------- 信息块 ---------- */
+.infobox{
+  border:1px solid var(--border); border-radius:12px; background:var(--card-2);
+  padding:14px 16px; margin-bottom:14px;
+}
+.infobox:last-child{margin-bottom:0}
+.infobox-header{
+  font-size:13.5px; font-weight:700; color:var(--text);
+  padding-bottom:8px; margin-bottom:8px; border-bottom:1px dashed var(--border-2);
+  display:flex; align-items:center; gap:8px;
+}
+.infobox-content{display:flex; flex-direction:column; gap:2px}
+.infobox-row{display:flex; align-items:center; gap:14px; padding:6px 0; min-height:34px}
+.infobox-label{flex:0 0 96px; color:var(--muted); font-size:13px}
+.infobox-value{flex:1; min-width:0; font-variant-numeric:tabular-nums; word-break:break-word}
+
+/* ---------- 表单 ---------- */
+.ctrl{
+  display:block; width:100%; padding:8px 12px; font-size:14px; color:var(--text);
+  background:#161719; border:1px solid var(--border-2); border-radius:var(--radius-sm);
+  outline:none; transition:border-color .15s, box-shadow .15s, background .15s;
+}
+.ctrl:hover{border-color:#4a4e57}
+.ctrl:focus{border-color:var(--primary); background:#191a1d; box-shadow:0 0 0 3px rgba(77,171,247,.16)}
+.ctrl::placeholder{color:#5f636b}
+select.ctrl{cursor:pointer}
+select.ctrl option{background:#1f2124; color:var(--text)}
+textarea.ctrl{resize:vertical; line-height:1.7}
+#qr,#batch,#music-id,#ach{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+  font-size:13px; letter-spacing:.2px;
+}
+#music-list{border-radius:var(--radius-sm); padding:4px}
+#music-list option{padding:5px 8px; border-radius:6px}
+
+.ctrl-row{display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+.ctrl-check{display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--text); cursor:pointer}
+.ctrl-check input{width:15px; height:15px; accent-color:var(--primary)}
+
+/* ---------- 按钮 ---------- */
+.pic-btn{
+  appearance:none; cursor:pointer; font:inherit; font-size:13.5px; font-weight:600;
+  padding:8px 16px; border-radius:var(--radius-sm);
+  border:1px solid var(--border-2); background:var(--card-2); color:var(--text);
+  transition:background .15s,border-color .15s,box-shadow .15s,transform .06s;
+}
+.pic-btn:hover{background:#2c2e33; border-color:#4a4e57}
+.pic-btn:active{transform:translateY(1px)}
+.pic-btn.btn-primary,.pic-btn.is-active{
+  background:linear-gradient(180deg,#4dabf7,#2f8fe0);
+  border-color:#3d9bea; color:#07131d;
+  box-shadow:0 3px 14px rgba(77,171,247,.30);
+}
+.pic-btn.btn-primary:hover{background:linear-gradient(180deg,#63b7f8,#3d9bea)}
+.pic-switch{display:inline-flex; gap:6px; flex-wrap:wrap}
+
+#notice{
+  border-radius:12px; padding:10px 14px; font-size:13px; line-height:1.6;
+  background:var(--primary-weak); border:1px solid rgba(77,171,247,.32); color:#a9d6fb;
+}
+#batch-result{
+  margin-top:10px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.5px; line-height:1.7; white-space:pre-wrap;
+  background:#161719; border:1px solid var(--border); border-radius:10px; padding:10px 12px;
+}
+#ticket-info,#music-const{color:var(--muted); font-size:13px}
+
+/* ---------- 底部 ---------- */
+.moe-footer{
+  border-top:1px solid var(--border); background:rgba(20,21,23,.9);
+  padding:18px; text-align:center; color:#6f737a; font-size:12.5px;
+}
+.moe-footer p{margin:0}
+
+/* ---------- 悬浮播放器 ---------- */
+.audio-area{position:fixed; left:0; bottom:0; width:160px; height:80px; z-index:999}
+.audio-panel{
+  position:absolute; left:12px; bottom:12px; width:200px;
+  background:rgba(20,21,23,.92); border:1px solid var(--border);
+  border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,.5);
+  backdrop-filter:blur(6px);
+  padding:12px; font-size:12.5px; color:var(--text);
+  transform:translateY(120%); opacity:0;
+  transition:transform .35s ease, opacity .35s ease;
+}
+.audio-area:hover .audio-panel{transform:translateY(0); opacity:1}
+.audio-panel section{margin-bottom:8px}
+.audio-panel section:last-child{margin-bottom:0}
+.volume-box{display:flex; align-items:center; gap:8px; color:var(--muted)}
+.volume-box input[type=range]{accent-color:var(--primary); width:120px}
+
+/* ---------- 滚动条 ---------- */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:#3a3d44; border-radius:8px}
+::-webkit-scrollbar-thumb:hover{background:#4a4e57}
+::-webkit-scrollbar-track{background:transparent}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:720px){
+  .infobox-row{flex-direction:column; align-items:flex-start; gap:6px}
+  .infobox-label{flex:none; font-size:12.5px}
+  .section{padding:16px}
+  .header-container{padding:10px 14px; gap:10px}
+  .main-container{padding:18px 14px 32px}
+  .audio-area{display:none}
+}
+
+/* ---------- 结果对话框 ---------- */
+.modal-mask{
+  position:fixed; inset:0; z-index:999; display:none;
+  align-items:center; justify-content:center;
+  background:rgba(0,0,0,.55); backdrop-filter:blur(3px);
+}
+.modal-mask.show{display:flex}
+.modal{
+  min-width:320px; max-width:min(90vw,460px);
+  background:var(--card); border:1px solid var(--border);
+  border-radius:16px; box-shadow:0 24px 60px rgba(0,0,0,.55);
+  padding:26px 28px 20px; text-align:center; color:var(--text);
+  animation:modal-in .18s ease-out;
+}
+@keyframes modal-in{
+  from{transform:translateY(12px) scale(.97); opacity:0}
+  to{transform:none; opacity:1}
+}
+.modal .modal-code{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:13px; letter-spacing:1px; color:var(--muted); margin-bottom:10px;
+}
+.modal .modal-title{font-size:19px; font-weight:700; line-height:1.5}
+.modal .modal-sub{
+  margin-top:8px; font-size:13px; color:var(--muted); word-break:break-word;
+}
+.modal .modal-close{
+  margin-top:18px; padding:8px 26px; border-radius:10px; cursor:pointer;
+  border:1px solid var(--border-2); background:var(--card-2); color:var(--text);
+  font:inherit; font-size:14px; font-weight:600;
+}
+.modal .modal-close:hover{background:#2c2e33}
+.modal.is-ok .modal-title{color:#63e6be}
+.modal.is-err .modal-title{color:#ff8787}
+
+/* ---------- 联控进度 ---------- */
+.prog-mask{
+  position:fixed; inset:0; z-index:1000; display:none;
+  align-items:center; justify-content:center;
+  background:rgba(0,0,0,.55); backdrop-filter:blur(3px);
+}
+.prog-mask.show{display:flex}
+.prog{
+  min-width:340px; max-width:min(90vw,460px); text-align:center;
+  background:var(--card); border:1px solid var(--border); border-radius:16px;
+  box-shadow:0 24px 60px rgba(0,0,0,.55); padding:26px 28px 24px; color:var(--text);
+  animation:modal-in .18s ease-out;
+}
+.prog .prog-brand{
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:12.5px; letter-spacing:1px; color:var(--muted); margin-bottom:10px;
+}
+.prog .prog-title{font-size:17px; font-weight:700; color:#7cc4ff}
+.prog .prog-sub{margin-top:6px; font-size:12.5px; color:var(--muted)}
+.prog .bar{
+  margin-top:18px; height:8px; border-radius:99px; overflow:hidden;
+  background:rgba(255,255,255,.10); border:1px solid var(--border);
+}
+.prog .bar i{
+  display:block; height:100%; width:0%;
+  background:linear-gradient(90deg,#4dabf7,#63e6be);
+  border-radius:99px; transition:width .45s ease;
+  background-size:200% 100%;
+  animation:flow 1.6s linear infinite;
+}
+@keyframes flow{
+  from{background-position:0 0}
+  to{background-position:200% 0}
+}
+.prog .dots:after{content:''; animation:dots 1.2s steps(4,end) infinite}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+
+  .qr-tabs{display:flex;gap:8px;margin-bottom:8px}
+  .qr-tab{padding:6px 14px;border:1px solid #3a3d44;background:#1f2124;color:#c9cfd8;border-radius:8px;cursor:pointer;font-size:13px}
+  .qr-tab.active{background:#4dabf7;border-color:#4dabf7;color:#0f1418;font-weight:700}
+  #qr-cam-wrap{margin-top:10px;position:relative;max-width:360px}
+  #qr-cam-video{width:100%;border-radius:10px;background:#000;display:block}
+  .qr-cam-tip{margin-top:6px;font-size:12px;color:#909296}
+
+  /* ===== 进站验证页 ===== */
+  .gate{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;
+    background:radial-gradient(900px 500px at 70% -10%,rgba(77,171,247,.14),transparent 60%),#141517;
+    padding:24px}
+  .gate-card{width:100%;max-width:460px;background:#1f2124;border:1px solid #2f3136;border-radius:16px;
+    padding:28px 26px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+  .gate-brand{font-size:12px;letter-spacing:2px;color:#909296}
+  .gate-title{font-size:24px;font-weight:800;margin:8px 0 4px;color:#e6e8eb}
+  .gate-sub{font-size:13px;color:#909296;margin-bottom:18px}
+  .gate-input{width:100%}
+  .gate-cam-btn{width:100%}
+  .gate-btn{margin-top:14px;width:100%;padding:11px 0;border:none;border-radius:10px;cursor:pointer;
+    background:linear-gradient(180deg,#4dabf7,#339af0);color:#0b0e12;font-weight:800;font-size:14px}
+  .gate-btn:active{opacity:.85}
+  .gate-msg{margin-top:10px;min-height:18px;font-size:13px;color:#ffd43b}
+  .gate-err-mask{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.6)}
+  .gate-err{width:100%;max-width:380px;background:#1f2124;border:1px solid #3a3d44;border-radius:14px;padding:22px;text-align:center}
+  .gate-err-title{font-size:17px;font-weight:800;color:#ff8787;margin-bottom:10px}
+  .gate-err-reason{font-size:14px;color:#e6e8eb;line-height:1.6}
+  .gate-err-code{margin-top:8px;font-size:12px;color:#909296;font-family:monospace}
+
+  [hidden]{display:none !important}
+</style>
+</head>
+
+<body>
+<div id="gate" class="gate">
+  <div class="gate-card">
+    <div class="gate-brand">❄ 桃井咖啡馆</div>
+    <div class="gate-title">验证二维码</div>
+    <div class="gate-sub">手动输入或扫描机台二维码进入操作台</div>
+    <div class="qr-tabs">
+      <button type="button" class="qr-tab active" id="qr-tab-manual">手动输入</button>
+      <button type="button" class="qr-tab" id="qr-tab-scan">摄像头扫码</button>
+    </div>
+    <div id="qr-pane-manual">
+      <input type="text" id="qr" class="ctrl gate-input" placeholder="粘贴 SGWCMAID 开头的二维码" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" enterkeyhint="done">
+    </div>
+    <div id="qr-pane-scan" hidden>
+      <button type="button" id="qr-cam-btn" class="ctrl gate-cam-btn">打开摄像头</button>
+      <div id="qr-cam-wrap" hidden>
+        <video id="qr-cam-video" playsinline muted></video>
+        <div class="qr-cam-tip" id="qr-cam-tip">把二维码对准取景框</div>
+      </div>
+    </div>
+    <div id="gate-msg" class="gate-msg"></div>
+  </div>
+</div>
+
+<div id="gate-err-mask" class="gate-err-mask" hidden>
+  <div class="gate-err">
+    <div class="gate-err-title">二维码无效 ❄️( ╯□╰ )</div>
+    <div class="gate-err-reason" id="gate-err-reason"></div>
+    <div class="gate-err-code" id="gate-err-code"></div>
+    <button type="button" id="gate-err-ok" class="gate-btn">知道了</button>
+  </div>
+</div>
+
+
+<header class="moe-header">
+  <div class="header-container">
+    <a href="#" class="logo"><div style="display:flex; align-items:center; gap:8px;">
+   <img src="/image/图标.ico" width="50" height="50">
+   <span><h2>桃井咖啡馆</h2></span>
+   </div></a>
+    <nav class="main-nav">
+    </nav>
+  </div>
+</header>
+
+<div class="main-container" id="console" hidden>
+
+  <main class="main-content">
+    <div class="content-body">
+
+      <section class="section">
+        <h2>功能票</h2>
+        <div class="infobox">
+          <div class="infobox-header">发放功能票</div>
+          <div class="infobox-content">
+            <div class="infobox-row">
+              <div class="infobox-label">票种</div>
+              <div class="infobox-value">
+                <div class="pic-switch">
+                  <button class="pic-btn is-active" data-charge="2">2倍</button>
+                  <button class="pic-btn" data-charge="3">3倍</button>
+                  <button class="pic-btn" data-charge="5">5倍</button>
+                </div>
+                <div id="ticket-info"></div>
+              </div>
+            </div>
+            <div class="infobox-row">
+              <div class="infobox-label">操作</div>
+              <div class="infobox-value">
+                <div class="pic-switch">
+                  <button class="pic-btn btn-primary" id="btn-ticket">执行</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="infobox">
+          <div class="infobox-header">消耗功能票</div>
+          <div class="infobox-content">
+            <div class="infobox-row">
+              <div class="infobox-label">操作</div>
+              <div class="infobox-value">
+                <div class="pic-switch">
+                  <button class="pic-btn btn-primary" id="btn-use">执行</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<footer class="moe-footer">
+  <p>©® 2026 Momoi Coffee Consulate</p>
+</footer>
+
+<div class="audio-area">
+  <div class="audio-panel">
+    <section id="playlist">
+      <div style="display:flex; align-items:center; gap:8px;">
+      <img src="/image/图标.ico" width="35" height="35">
+      <span><h5>Welcome to<br>
+                MOMOI COFFEE<br>
+                </h5></span>
+      </div>
+      <ul>
+        <li data-src="/music/music1.mp3">Nop</li>
+        <li data-src="/music/music2.mp3">Waiting for you</li>
+        <li data-src="/music/music3.mp3">Autumn</li>
+        <li data-src="/music/music4.mp3">Ylang Ylang</li>
+        <li data-src="/music/music5.mp3">바람에 쓰는 편지</li>
+        <li data-src="/music/music6.mp3">Катюша</li>
+        <li data-src="/music/music7.mp3">Time To Love</li>
+        <li data-src="/music/music8.mp3">Cold Winter</li>
+        <li data-src="/music/music9.mp3">Luminous Memory</li>
+      </ul>
+    </section>
+
+    <div class="volume-box">
+      <label>音量：<span id="vol-text">100%</span></label>
+      <input type="range" id="volume" min="0" max="100" value="100">
+    </div>
+
+    <audio id="bg-music"></audio>
+  </div>
+</div>
+
+<div class="prog-mask" id="prog-mask">
+  <div class="prog">
+    <div class="prog-brand">阿雨技术中心•POS</div>
+    <div class="prog-title">阿雨正在与 maimai 机台联控<span class="dots"></span></div>
+    <div class="prog-sub" id="prog-sub">请稍候，不要重复点击或重复扫码</div>
+    <div class="bar"><i id="prog-bar"></i></div>
+  </div>
+</div>
+<div class="modal-mask" id="result-mask">
+  <div class="modal" id="result-modal" role="dialog" aria-modal="true">
+    <div class="modal-code" id="result-code">阿雨技术中心•POS</div>
+    <div class="modal-title" id="result-title">交易成功</div>
+    <div class="modal-sub" id="result-sub"></div>
+    <button class="modal-close" id="result-close">好</button>
+  </div>
+</div>
+<script>
+/* ===== 舞萌 DX 操作台：前端只负责收集参数与展示后端文案 ===== */
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var lastError = '';
+
+  function notice(t) { var el = $('notice'); if (el) el.textContent = t || ''; }
+  function maskQr(qr) {
+    if (!qr) return '未输入';
+    return qr.length > 6 ? '******' + qr.slice(-6) : '******';
+  }
+
+  var qrUsed = false;
+  var qrTimer = null;
+
+  function setQrState(text, kind) {
+    var el = $('notice');
+    if (!el) return;
+    el.textContent = text || '';
+    el.style.color = kind === 'ok' ? '#63e6be'
+                   : kind === 'bad' ? '#ff8787'
+                   : kind === 'warn' ? '#ffd43b' : '';
+  }
+
+  async function checkQr(value) {
+    var v = (value || '').trim();
+    if (!v) { setQrState('二维码未输入', ''); return; }
+    if (qrUsed) { setQrState('二维码已失效', 'warn'); return; }
+    try {
+      var r = await fetch('/api/qr/check?qr=' + encodeURIComponent(v));
+      var d = await r.json();
+      if (d.state === 'valid') {
+        setQrState('二维码有效', 'ok');
+      } else {
+        setQrState('二维码无效', 'bad');
+        $('notice').title = d.message || '';
+      }
+    } catch (e) {
+      setQrState('二维码无法校验', 'warn');
+    }
+  }
+
+  $('qr').addEventListener('input', function () {
+    qrUsed = false;
+    var v = this.value;
+    clearTimeout(qrTimer);
+    if (!v.trim()) { setQrState('二维码未输入', ''); return; }
+    qrTimer = setTimeout(function () { checkQr(v); }, 350);
+  });
+
+
+  /* ---- 二维码：手动输入 / 摄像头扫码 ---- */
+  (function () {
+    var tabManual = $('qr-tab-manual'), tabScan = $('qr-tab-scan');
+    var paneManual = $('qr-pane-manual'), paneScan = $('qr-pane-scan');
+    var camBtn = $('qr-cam-btn'), camWrap = $('qr-cam-wrap'), video = $('qr-cam-video'), tip = $('qr-cam-tip');
+    var stream = null, rafId = null, detector = null, jsqrReady = false;
+
+    function switchTab(scan) {
+      tabManual.classList.toggle('active', !scan);
+      tabScan.classList.toggle('active', scan);
+      paneManual.hidden = scan;
+      paneScan.hidden = !scan;
+      if (!scan) stopCam();
+    }
+    tabManual.onclick = function () { switchTab(false); };
+    tabScan.onclick = function () { switchTab(true); };
+
+    function stopCam() {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      if (stream) { stream.getTracks().forEach(function (t) { t.stop(); }); stream = null; }
+      camWrap.hidden = true;
+      camBtn.textContent = '打开摄像头';
+      tip.textContent = '把二维码对准取景框';
+    }
+
+    function accept(text) {
+      var clean = String(text || '').replace(/[^A-Za-z0-9]/g, '');
+      if (!/^SGWCMAID/i.test(clean)) { tip.textContent = '不是机台二维码，再对准一点'; return false; }
+      var input = $('qr');
+      input.value = clean;
+      input.dispatchEvent(new Event('input'));
+      stopCam();
+      switchTab(false);
+      if (window.__gateAfterFill) window.__gateAfterFill();
+      return true;
+    }
+
+    function loadJsQR(cb) {
+      if (jsqrReady) return cb();
+      var sc = document.createElement('script');
+      sc.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js';
+      sc.onload = function () { jsqrReady = true; cb(); };
+      sc.onerror = function () { tip.textContent = '扫码组件加载失败，请改用手动输入'; };
+      document.head.appendChild(sc);
+    }
+
+    function loop() {
+      if (!video || video.readyState < 2) { rafId = requestAnimationFrame(loop); return; }
+      if (detector) {
+        detector.detect(video).then(function (codes) {
+          if (codes && codes.length) {
+            if (accept(codes[0].rawValue)) return;
+          }
+          rafId = requestAnimationFrame(loop);
+        }).catch(function () { rafId = requestAnimationFrame(loop); });
+        return;
+      }
+      if (window.jsQR) {
+        var c = document.createElement('canvas');
+        c.width = video.videoWidth; c.height = video.videoHeight;
+        var ctx = c.getContext('2d');
+        ctx.drawImage(video, 0, 0, c.width, c.height);
+        var img = ctx.getImageData(0, 0, c.width, c.height);
+        var res = window.jsQR(img.data, c.width, c.height);
+        if (res && res.data && accept(res.data)) return;
+      }
+      rafId = requestAnimationFrame(loop);
+    }
+
+    camBtn.onclick = async function () {
+      if (stream) { stopCam(); return; }
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        tip.textContent = '当前浏览器不支持摄像头，请改用手动输入';
+        return;
+      }
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      } catch (e) {
+        camWrap.hidden = false;
+        tip.textContent = '摄像头打开失败：' + (e && e.name ? e.name : '未知错误');
+        return;
+      }
+      camWrap.hidden = false;
+      camBtn.textContent = '关闭摄像头';
+      video.srcObject = stream;
+      await video.play().catch(function () {});
+      if ('BarcodeDetector' in window) {
+        try {
+          var fmts = await window.BarcodeDetector.getSupportedFormats();
+          if (fmts.indexOf('qr_code') >= 0) detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+        } catch (e) { detector = null; }
+      }
+      if (!detector) loadJsQR(function () {});
+      rafId = requestAnimationFrame(loop);
+    };
+  })();
+
+
+  /* ---- 进站验证：有效直接进入，无效弹窗并清空 ---- */
+  function gateMsg(t, color) {
+    var el = $('gate-msg');
+    if (!el) return;
+    el.textContent = t || '';
+    el.style.color = color || '#ffd43b';
+  }
+
+  function gateErr(reason, code) {
+    $('gate-err-reason').textContent = reason || '二维码无法通过校验';
+    $('gate-err-code').textContent = '应答码：' + (code || 'UNKNOWN');
+    $('gate-err-mask').hidden = false;
+  }
+
+  function gateClear() {
+    var inp = $('qr');
+    if (inp) inp.value = '';
+    clearTimeout(qrTimer);
+    setQrState('二维码未输入', '');
+    gateMsg('');
+  }
+
+  async function gateCheck() {
+    var inp = $('qr');
+    var v = (inp && inp.value || '').trim();
+    if (!v) { gateMsg('先输入或扫描二维码'); return; }
+    gateMsg('校验中…', '#909296');
+    try {
+      var r = await fetch('/api/qr/check?qr=' + encodeURIComponent(v));
+      var d = await r.json();
+      if (d.state === 'valid') {
+        gateMsg('');
+        $('gate').style.display = 'none';
+        $('console').hidden = false;
+        qrUsed = false;
+      } else {
+        gateErr(d.message || '二维码无效', (d.state || 'INVALID').toUpperCase());
+        gateClear();
+      }
+    } catch (e) {
+      gateErr('校验请求失败，请稍后再试', 'NETWORK');
+      gateClear();
+    }
+  }
+
+  (function () {
+    var inp = $('qr');
+    // 输入完整后自动校验（长度够了才查，避免打字途中弹窗）
+    var autoTimer = null;
+    if (inp) {
+      inp.addEventListener('input', function () {
+        clearTimeout(autoTimer);
+        var v = inp.value.trim();
+        if (v.length < 50) return;
+        autoTimer = setTimeout(function () { gateCheck(); }, 300);
+      });
+    }
+    var ok = $('gate-err-ok');
+    if (ok) ok.onclick = function () { $('gate-err-mask').hidden = true; };
+  })();
+
+  // 摄像头识别到之后直接触发验证
+  window.__gateAfterFill = function () { gateCheck(); };
+
+  /* ---- 结果对话框 ---- */
+  function showResult(ok, code, sub) {
+    var mask = $('result-mask'), box = $('result-modal');
+    if (!mask) return;
+    $('result-code').textContent = '阿雨技术中心•POS';
+    $('result-title').textContent = ok ? '交易成功 ❄( •̀ ω •́ )✧' : '交易失败 ❄️( ╯□╰ )';
+    // 成功不显示应答码；失败才显示，且只显示一次
+    if (ok) {
+      $('result-sub').textContent = '';
+    } else {
+      $('result-sub').textContent = '应答码 · ' + code + (sub ? '｜' + sub : '');
+    }
+    box.classList.toggle('is-ok', !!ok);
+    box.classList.toggle('is-err', !ok);
+    mask.classList.add('show');
+  }
+  function hideResult() {
+    var mask = $('result-mask');
+    if (mask) mask.classList.remove('show');
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') hideResult();
+  });
+  $('result-close').addEventListener('click', hideResult);
+  $('result-mask').addEventListener('click', function (e) {
+    if (e.target === this) hideResult();
+  });
+
+  /* ---- 联控进度 ---- */
+  var progTimer = null, progVal = 0;
+  function startProgress(sub) {
+    var mask = $('prog-mask');
+    if (!mask) return;
+    progVal = 6;
+    $('prog-bar').style.width = '6%';
+    $('prog-sub').textContent = sub || '请稍候，不要重复点击或重复扫码';
+    mask.classList.add('show');
+    clearInterval(progTimer);
+    progTimer = setInterval(function () {
+      // 没有真实进度，慢慢爬到 92%，等结果回来再补满
+      progVal += progVal < 55 ? 7 : progVal < 80 ? 3 : 1;
+      if (progVal > 92) progVal = 92;
+      $('prog-bar').style.width = progVal + '%';
+    }, 380);
+  }
+  function stopProgress() {
+    clearInterval(progTimer); progTimer = null;
+    var bar = $('prog-bar');
+    if (bar) bar.style.width = '100%';
+    var mask = $('prog-mask');
+    if (mask) setTimeout(function () { mask.classList.remove('show'); }, 220);
+  }
+
+  async function call(path, body) {
+    var qr = $('qr').value.trim();
+    var payload = Object.assign({ qr: qr, dryRun: false, confirm: true }, body || {});
+    startProgress();
+    var r;
+    try {
+      r = await fetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+    } catch (e) {
+      stopProgress();
+      lastError = '网络异常：' + (e && e.message ? e.message : e);
+      notice(lastError);
+      showResult(false, 'NET', lastError);
+      return null;
+    }
+    stopProgress();
+    var d = await r.json().catch(function () { return { ok: false, message: '响应解析失败' }; });
+    if (!d.ok) {
+      lastError = d.message || '请求失败';
+      notice(lastError);
+      showResult(false, d.status || 'ERR', lastError);
+      return null;
+    }
+    lastError = '';
+    qrUsed = true;
+    setQrState('二维码已失效', 'warn');
+    showResult(true, 200, '');
+    return d.data !== undefined ? d.data : d;
+  }
+
+  /* ---- 功能票 ---- */
+  var chargeId = 2;
+  Array.prototype.forEach.call(document.querySelectorAll('[data-charge]'), function (b) {
+    b.addEventListener('click', function () {
+      chargeId = parseInt(b.dataset.charge, 10);
+      Array.prototype.forEach.call(document.querySelectorAll('[data-charge]'), function (x) {
+        x.classList.toggle('is-active', x === b);
+      });
+    });
+  });
+
+  $('btn-ticket').addEventListener('click', async function () {
+    var d = await call('/api/tickets/purchase', { chargeId: chargeId });
+    if (d) {
+      $('ticket-info').textContent = 'purchased=' + (d.purchased != null ? d.purchased : '?') +
+        ' · heldAfterPurchase=' + (d.heldAfterPurchase != null ? d.heldAfterPurchase : '?');
+    }
+  });
+
+  $('btn-use').addEventListener('click', async function () {
+    await call('/api/tickets/use', {});
+  });
+
+})();
+
+/* ===== 左下角音频面板（原逻辑保留） ===== */
+window.addEventListener('DOMContentLoaded', function () {
+  var audio = document.getElementById('bg-music');
+  var volume = document.getElementById('volume');
+  var volText = document.getElementById('vol-text');
+  if (!audio || !volume) return;
+
+  var songs = Array.prototype.slice.call(document.querySelectorAll('#playlist li'));
+  var currentIndex = -1;
+  audio.volume = volume.value / 100;
+
+  songs.forEach(function (li, index) {
+    li.style.cursor = 'pointer';
+    li.style.padding = '4px 0';
+    li.style.borderBottom = '1px solid rgba(255,255,255,0.1)';
+    li.addEventListener('click', function () {
+      currentIndex = index;
+      audio.src = li.dataset.src;
+      audio.muted = false;
+      audio.play();
+    });
+  });
+
+  audio.addEventListener('ended', function () {
+    if (!songs.length) return;
+    currentIndex = (currentIndex + 1) % songs.length;
+    audio.src = songs[currentIndex].dataset.src;
+    audio.play();
+  });
+
+  volume.addEventListener('input', function () {
+    audio.volume = volume.value / 100;
+    volText.textContent = volume.value + '%';
+  });
+});
+</script>
+
+</body>
+</html>
