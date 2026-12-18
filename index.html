@@ -465,6 +465,9 @@ textarea.ctrl{resize:vertical; line-height:1.7}
   var $ = function (id) { return document.getElementById(id); };
   var lastError = '';
 
+  var API_BASE = (location.hostname && location.hostname.endsWith('github.io'))
+    ? 'https://yukino-techhub-api.ar54321.workers.dev' : '';
+
   function notice(t) { var el = $('notice'); if (el) el.textContent = t || ''; }
   function maskQr(qr) {
     if (!qr) return '未输入';
@@ -488,7 +491,7 @@ textarea.ctrl{resize:vertical; line-height:1.7}
     if (!v) { setQrState('二维码未输入', ''); return; }
     if (qrUsed) { setQrState('二维码已失效', 'warn'); return; }
     try {
-      var r = await fetch('/api/qr/check?qr=' + encodeURIComponent(v));
+      var r = await fetch(API_BASE + '/api/qr/check?qr=' + encodeURIComponent(v));
       var d = await r.json();
       if (d.state === 'valid') {
         setQrState('二维码有效', 'ok');
@@ -636,7 +639,7 @@ textarea.ctrl{resize:vertical; line-height:1.7}
     if (!v) { gateMsg('先输入或扫描二维码'); return; }
     gateMsg('校验中…', '#909296');
     try {
-      var r = await fetch('/api/qr/check?qr=' + encodeURIComponent(v));
+      var r = await fetch(API_BASE + '/api/qr/check?qr=' + encodeURIComponent(v));
       var d = await r.json();
       if (d.state === 'valid') {
         gateMsg('');
@@ -731,7 +734,7 @@ textarea.ctrl{resize:vertical; line-height:1.7}
     startProgress();
     var r;
     try {
-      r = await fetch(path, {
+      r = await fetch(API_BASE + path, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
