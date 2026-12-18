@@ -169,45 +169,6 @@ textarea.ctrl{resize:vertical; line-height:1.7}
 ::-webkit-scrollbar-thumb:hover{background:#4a4e57}
 ::-webkit-scrollbar-track{background:transparent}
 
-/* ---------- 响应式 ---------- */
-@media (max-width:720px){
-  .infobox-row{flex-direction:column; align-items:flex-start; gap:6px; padding:8px 0}
-  .infobox-label{flex:none; font-size:12.5px}
-  .section{padding:16px}
-  .header-container{padding:10px 14px; gap:10px}
-  .main-container{padding:18px 14px 32px}
-  .audio-area{display:none}
-
-  /* 触控目标放大到 44px */
-  .ctrl{min-height:44px; font-size:16px; padding:10px 12px}
-  .pic-btn{min-height:40px; padding:8px 14px; font-size:14px}
-  .pic-btn.btn-primary{min-height:44px; width:100%}
-  .pic-switch{width:100%}
-  .modal{padding:22px 18px 16px}
-  .modal .modal-close{min-height:44px; width:100%}
-
-  /* 验证页 */
-  .gate{padding:16px}
-  .gate-card{padding:22px 18px; border-radius:14px}
-  .gate-title{font-size:21px}
-  .gate-tab{min-height:38px; padding:8px 14px}
-  .qr-tab{min-height:38px}
-  #qr-cam-wrap{max-width:100%}
-  .gate-err{padding:20px 16px}
-  .gate-err .gate-btn{min-height:44px}
-
-  /* 顶栏在窄屏收紧 */
-  .logo img{width:38px; height:38px}
-  .logo span,.logo strong{font-size:15px}
-  .moe-header{position:static}
-}
-
-@media (max-width:380px){
-  .gate-card{padding:18px 14px}
-  .gate-title{font-size:19px}
-  .infobox-label{font-size:12px}
-}
-
 /* ---------- 结果对话框 ---------- */
 .modal-mask{
   position:fixed; inset:0; z-index:999; display:none;
@@ -309,6 +270,45 @@ textarea.ctrl{resize:vertical; line-height:1.7}
   .gate-err-code{margin-top:8px;font-size:12px;color:#909296;font-family:monospace}
 
   [hidden]{display:none !important}
+/* ---------- 响应式 ---------- */
+@media (max-width:720px){
+  .infobox-row{flex-direction:column; align-items:flex-start; gap:6px; padding:8px 0}
+  .infobox-label{flex:none; font-size:12.5px}
+  .section{padding:16px}
+  .header-container{padding:10px 14px; gap:10px}
+  .main-container{padding:18px 14px 32px}
+  .audio-area{display:none}
+
+  /* 触控目标放大到 44px */
+  .ctrl{min-height:44px; font-size:16px; padding:10px 12px}
+  .pic-btn{min-height:40px; padding:8px 14px; font-size:14px}
+  .pic-btn.btn-primary{min-height:44px; width:100%}
+  .pic-switch{width:100%}
+  .modal{padding:22px 18px 16px}
+  .modal .modal-close{min-height:44px; width:100%}
+
+  /* 验证页 */
+  .gate{padding:16px}
+  .gate-card{padding:22px 18px; border-radius:14px}
+  .gate-title{font-size:21px}
+  .gate-tab{min-height:38px; padding:8px 14px}
+  .qr-tab{min-height:38px}
+  #qr-cam-wrap{max-width:100%}
+  .gate-err{padding:20px 16px}
+  .gate-err .gate-btn{min-height:44px}
+
+  /* 顶栏在窄屏收紧 */
+  .logo img{width:38px; height:38px}
+  .logo span,.logo strong{font-size:15px}
+  .moe-header{position:static}
+}
+
+@media (max-width:380px){
+  .gate-card{padding:18px 14px}
+  .gate-title{font-size:19px}
+  .infobox-label{font-size:12px}
+}
+
 </style>
 </head>
 
