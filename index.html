@@ -484,8 +484,8 @@ textarea.ctrl{resize:vertical; line-height:1.7}
   var $ = function (id) { return document.getElementById(id); };
   var lastError = '';
 
-  var API_BASE = (location.hostname && location.hostname.endsWith('github.io'))
-    ? 'https://yukino-techhub-api.ar54321.workers.dev' : '';
+  var API_BASE = (location.hostname === 'yukino-techhub-api.ar54321.workers.dev')
+    ? '' : 'https://yukino-techhub-api.ar54321.workers.dev';
 
   function notice(t) { var el = $('notice'); if (el) el.textContent = t || ''; }
   function maskQr(qr) {
