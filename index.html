@@ -749,7 +749,7 @@ textarea.ctrl{resize:vertical; line-height:1.7}
 
   async function call(path, body) {
     var qr = $('qr').value.trim();
-    var payload = Object.assign({ qr: qr, dryRun: false, confirm: true }, body || {});
+    var payload = Object.assign({ qr: qr }, body || {});
     startProgress();
     var r;
     try {
